@@ -1,0 +1,107 @@
+.footer {
+  background-color: #fffefe;
+  padding: 60px 90px;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+}
+
+.footer .header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px; 
+}
+
+.footer h2 {
+  font-size: 40px;
+  margin-right: 300px;
+  color: #222;
+  margin-bottom: 30px !important;
+}
+
+.footer p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 8px !important;
+  max-width: 250px;
+}
+
+.footer h1 {
+  font-size: 28px;
+  color: #000;
+  margin-bottom: 20px !important;
+}
+
+.links,
+.help,
+.newsletter {
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px; 
+}
+ .footer p {
+    margin-left: 5px !important;
+    margin-top: 0px !important ;
+}
+p a{
+  text-decoration: none;
+  color: #444;
+}
+
+.newsletter input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+  box-sizing: border-box;
+  margin-bottom: 6px !important; 
+}
+
+.newsletter input::placeholder {
+  color: #aaa;
+}
+
+.newsletter button {
+  padding: 5px 14px;
+  background-color: #222;
+  color: white;
+  border: none;
+  width: 100px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.newsletter button:hover {
+  background-color: #444;
+}
+
+.sepreate2 {
+  height: 2px;
+  width: 90vw;
+  background-color: #ccc;
+  margin: 30px 40px !important;
+}
+
+footer > div:last-child {
+  text-align: center;
+  font-size: 14px;
+  padding: 10px 0;
+  color: #777;
+}
+
+@media (max-width: 768px) {
+  .footer .header {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .newsletter input {
+    width: 100%;
+  }
+}

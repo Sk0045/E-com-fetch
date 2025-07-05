@@ -1,0 +1,22 @@
+.image {
+    background-image: url('../../public/Rectangle\ 1.png');
+    background-size: cover;
+    height: 300px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    height: 300px;
+    align-items: center;
+    background-repeat: no-repeat;
+    h1{
+        position: relative;
+        bottom: 120px;
+    }
+    p{
+        position: relative;
+        right: 90px;
+        top: 40px;
+        padding: 0px;
+
+    }
+}

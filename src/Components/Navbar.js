@@ -1,0 +1,52 @@
+import React, { useState } from 'react';
+import './Navbar.css';
+import { Link } from 'react-router-dom';
+
+function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+
+  return (
+    <nav>
+      <div className="logo-name">
+        <div className="logo">
+          <img src="./logo.png" alt="Logo" />
+        </div>
+        <h3>Furniro</h3>
+      </div>
+
+      <div className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
+        <span>&#9776;</span>
+      </div>
+
+      <div className={`list ${menuOpen ? 'open' : ''}`}>
+        <li><Link to="/">Home</Link></li>
+        <li><Link to="/about">About</Link></li>
+        <li><Link to="/shop">Shop</Link></li>
+        <li><Link to="/contact">Contact</Link></li>
+      </div>
+
+      <div className="icons">
+        <img src="/person-exclamation.svg" alt="Profile" />
+        <img
+          src="/search.svg"
+          alt="Search"
+          onClick={() => setShowSearch(!showSearch)}
+          className="search-icon"
+        />
+        <img src="/heart.svg" alt="Wishlist" />
+        <img src="/cart.svg" alt="Cart" />
+      </div>
+
+      {showSearch && (
+        <input
+          type="text"
+          className="search-input"
+          placeholder="Search here..."
+        />
+      )}
+    </nav>
+  );
+}
+
+export default Navbar;

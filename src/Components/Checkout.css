@@ -1,0 +1,96 @@
+.checkout {
+    display: flex;
+}
+
+.check-nav {
+    background-color: antiquewhite;
+    display: flex;
+    width: 70%;
+    margin: 20px;
+    padding-left: 100px;
+    border-radius: 10px;
+    height: 90px;
+
+    h3 {
+        margin: 0px 60px;
+        text-align: center;
+
+        font-size: large;
+        font-weight: bold;
+
+    }
+}
+
+.cart-Total {
+    width: 400px;
+    background-color: antiquewhite;
+    border-radius: 10px;
+    margin: 20px;
+
+    h1 {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    h5 {
+        margin-bottom: 40px;
+        margin-left: 70px;
+        margin-top: 60px;
+
+    }
+
+    p {
+        position: relative;
+        top: -17px;
+        left: 140px;
+        font-size: large;
+    }
+}
+
+.checkedbutton button {
+    width: 110px;
+    border-radius: 10px;
+    color: black;
+    background: transparent;
+    text-align: center;
+    border: 1px solid black;
+    margin-left: 135px !important;
+    margin-bottom: 30px !important;
+}
+
+.check-data {
+    display: flex;
+    align-items: center;
+    position: relative;
+    top: -300px;
+
+    img {
+        margin-bottom: 70px;
+        width: 80px;
+        height: 80px;
+        margin-right: -40px;
+        background-color: transparent;
+
+    }
+
+    align-items: center;
+}
+
+.vaule {
+    border: 1px solid black;
+    text-align: center;
+    border-radius: 10px;
+    height: 30px;
+    width: 30px;
+}
+
+.check-data .icon1 {
+    width: 30px;
+    height: 30px;
+   
+    margin-top: 10px;
+    /* margin-left: 120000px !important; */
+}
+.check-data .sub{
+    margin-left: 130px;
+}

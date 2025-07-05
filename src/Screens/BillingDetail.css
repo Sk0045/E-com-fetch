@@ -1,0 +1,123 @@
+.billing-data {
+    display: flex;
+}
+
+.customer {
+    width: 50%;
+    margin: 20px;
+
+    /* background-color: aqua; */
+    h1 {
+        margin: 20px !important;
+        text-align: start;
+        margin-bottom: 30px;
+    }
+}
+
+.customer label {
+    display: block;
+    font-size: x-large;
+    margin-left: 20px;
+    margin-bottom: -15px;
+
+}
+
+.customer input {
+    width: 380px;
+    height: 50px;
+    border-radius: 10px;
+    margin: 20px;
+}
+
+.customer .first {
+    display: flex;
+    gap: 20px;
+    /* margin :0px 60px; */
+}
+
+.customer .first label {
+    margin-left: 20px;
+    margin-right: 60px;
+}
+
+#first {
+    width: 170px;
+}
+
+#info {
+    height: 100px;
+    padding-bottom: 40px !important;
+}
+
+.place-order {
+    width: 40%;
+    /* background-color: aqua; */
+    margin: 40px;
+    margin-left: 0px;
+
+}
+
+.place-order .heading-pro {
+    display: flex;
+    margin: 20px;
+
+    h4 {
+        margin: 10px 120px 10px 30px;
+    }
+}
+
+.para {
+    display: flex;
+    justify-content: center;
+    p{
+        margin: 0px 120px 10px 10px;
+    }
+}
+.para1 {
+    display: flex;
+    justify-content: center;
+    p{
+        margin: 20px 145px 10px 35px;
+    }
+}
+.total-head{
+    display: flex;
+    justify-content: center;
+    h6{
+        margin-top: 20px;
+    }
+    p{
+        color: orange;
+        font-size: larger;
+        margin: 20px 100px 10px 190px;
+    }
+}
+.place-order input{
+    width: 20px !important; 
+    height: 20px;
+    margin-left: 25px;
+    margin-top: 0px;
+}
+.place-order label{
+    margin-left: 9px;
+    padding-top: 20px;
+    margin-top: -10px !important;
+}
+.place-order .bank {
+    display: inline;
+    margin-top: -20px !important;
+    
+
+}
+.place-order .para3{
+    margin-top: 30px;
+}
+.place-order .btn-btn{
+    width: 170px;
+    background: transparent;
+    border-radius: 10px !important;
+}
+.place-order button{
+    margin: 60px !important;
+    margin-left: 160px !important;
+}

@@ -1,0 +1,150 @@
+/* General resets */
+* {
+  box-sizing: border-box;
+}
+
+.about-banner {
+  background-color: #f9f1e7;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.about-banner h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.about-banner p {
+  font-size: 1rem;
+  color: #888;
+}
+
+.about-banner span {
+  color: #c5843b;
+  font-weight: bold;
+}
+
+/* Intro Section */
+.about-intro {
+  display: flex;
+  align-items: center;
+  padding: 60px 10%;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.about-image img {
+  max-width: 500px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.about-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.about-text h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  line-height: 1.7;
+  color: #555;
+}
+
+/* Values Section */
+.about-values {
+  background-color: #fff;
+  padding: 60px 10%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  text-align: center;
+}
+
+.value-item img {
+  width: 50px;
+  margin-bottom: 15px;
+}
+
+.value-item h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.value-item p {
+  font-size: 1rem;
+  color: #666;
+}
+
+/* Team Section */
+.about-team {
+  background-color: #f4f4f4;
+  padding: 60px 10%;
+  text-align: center;
+}
+
+.about-team h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 40px;
+  justify-content: center;
+}
+
+.team-member {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.team-member:hover {
+  transform: translateY(-10px);
+}
+
+.team-member img {
+  width: 100%;
+  max-width: 150px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.team-member h4 {
+  margin: 10px 0 5px;
+  font-size: 1.2rem;
+}
+
+.team-member p {
+  font-size: 0.95rem;
+  color: #777;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-intro {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-text h2 {
+    font-size: 2rem;
+  }
+
+  .about-banner h1 {
+    font-size: 2.2rem;
+  }
+}
