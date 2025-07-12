@@ -6,7 +6,7 @@ import { BioData } from '../api/ContextAPi';
 
 function Login() {
   const { user, setUser, token, setToken } = useContext(BioData);
-
+  const [ loading, setLoading] = useState(false)
   const [LogDetail, setLogDetail] = useState({
     email: "",
     password: ""
@@ -23,13 +23,16 @@ function Login() {
       method: "POST",
       headers: { "Content-Type": "application/json" }, 
       body: JSON.stringify(LogDetail),
+     
     });
 
     const json = await response.json();
+    setLoading(true);
     console.log(json);
 
     if (json.error) {
       toast.error(json.error);
+      setLoading(false);
       return;
     }
 
@@ -71,7 +74,7 @@ function Login() {
             onChange={(e) => handleDetails("password", e.target.value)}
           />
 
-          <button onClick={handleLogin} type="button">Login</button>
+          <button onClick={handleLogin} type="button">{loading ? "Logging in..." : "Login"}</button>
 
           <div className="divider">OR</div>
 

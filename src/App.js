@@ -9,11 +9,30 @@ import Shop from './Screens/Shop';
 import Login from './Components/Login';
 import Signup from './Components/Signup';
 import ProtectedRoute from './Components/ProtectedRoute';
-
+import { useEffect } from 'react';
+import { Router, useNavigate } from 'react-router';
+import { useLocation } from 'react-router';
+import Dashboard from './Screens/Dashboard';
+import Product from './Components/Product';
+import CartPage from './Components/CartPage';
 function App() {
+  const router = useNavigate();
+  const location = useLocation();
+  const pathname = location.pathname;
+  // console.log(location.pathname)
+  useEffect(()=>{
+    if(pathname == "/") {
+      router("/home");
+    }
+    return;
+  },[])
   return (
     <BioPro>
       <Routes>
+
+        {/* <Route path="/cartpage" element={<CartPage   />} /> */}
+        <Route path="/Product" element={<Product />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
         <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />

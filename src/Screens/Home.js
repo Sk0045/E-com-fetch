@@ -60,7 +60,7 @@ function Home() {
                 <div className="bg">
                     <div className="card mx-4">
                         <div class="cards-set">
-                            <div class="card-body">
+                            <div class="card-body" >
                                 <p>New Arrival</p>
                                 <h1 class="card-title">Discover Our New Collection</h1>
                                 <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
