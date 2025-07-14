@@ -11,6 +11,18 @@ function Home() {
             src: "./image 1.png"
         },
         {
+            name: "Syltherine",
+            description: "Asdasdasdas",
+            price: "Rs 2500/",
+            src: "./image 1.png"
+        },
+        {
+            name: "Syltherine",
+            description: "Asdasdasdas",
+            price: "Rs 2500/",
+            src: "./image 1.png"
+        },
+        {
             name: "Leviosa",
             description: "Asdasdasdas",
             price: "Rs 2500/",
@@ -58,12 +70,12 @@ function Home() {
         < Navbar />
             <div className="wrapper">
                 <div className="bg">
-                    <div className="card mx-4">
+                    <div className="card-id mx-4">
                         <div class="cards-set">
-                            <div class="card-body" >
+                            <div class="card-body w-[470px]" >
                                 <p>New Arrival</p>
-                                <h1 class="card-title">Discover Our New Collection</h1>
-                                <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+                                <h1 class="card-title text-ls ml-[7px]  ">Discover Our New Collection</h1>
+                                <p class="card-text ml-[7px] ">With supporting text below as a natural lead-in to additional content.</p>
                                 <a href="" class="btn btn-primary">Buy Now</a>
                             </div>
                         </div>
@@ -92,14 +104,14 @@ function Home() {
                 <h2>
                     Our Products
                 </h2>
-                <div className="information-card">
+                <div className="information-card rounded-2 ">
                     {products.map((item, index) => {
                         return (
-                            <div className="data-card">
-                                <img src={item.src} alt="" />
-                                <h3>{item.name}</h3>
-                                <p>{item.description}</p>
-                                <h5>{item.price}</h5>
+                            <div className="data-card bg-sky-200">
+                                <img className='' src={item.src} alt="" />
+                                <h3 className='ml-3'>{item.name}</h3>
+                                <p className='ml-3'>{item.description}</p>
+                                <h5 className='text-yellow-500'>{item.price}</h5>
                             </div>
                         )
                     })}

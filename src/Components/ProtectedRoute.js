@@ -5,7 +5,8 @@ import axios from "axios";
 
 const ProtectedRoute = ({ children }) => {
   const navigate = useNavigate();
-  const { token, loading } = useContext(BioData);
+  const {  loading } = useContext(BioData);
+  const token = localStorage.getItem("token");
   console.log(token);
 
   if (token) {
@@ -14,18 +15,18 @@ const ProtectedRoute = ({ children }) => {
       console.log(res.data)
       const json = res.data;
       if(json.error) {
-        return navigate("./login")
+        // return navigate("/login")
       }
     }
     fetchApi() 
   } else { 
-    localStorage.removeItem("token");
-    navigate('./login')
+    // localStorage.removeItem("token");
+    navigate('/login')
 
   }
   const handlelogout = () =>{
     localStorage.removeItem("token");
-    navigate("./login")
+    navigate("/login")
   }
 
   if (loading) return null;

@@ -1,117 +1,133 @@
+/* Main navbar container */
 nav {
-  background-color: #fff;
-  width: 100%;
   display: flex;
-  height: 90px;
   justify-content: space-between;
   align-items: center;
-  padding: 0 40px;
+  padding: 12px 24px;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   flex-wrap: wrap;
-  gap: 30px;
-  position: relative;
 }
 
+/* Logo area */
 .logo-name {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: xx-large;
+  gap: 10px;
 }
 
 .logo img {
-  height: 24px;
-
+  width: 40px;
+  margin-top: 32px !important;
+  height: auto;
 }
 
-h3 {
-  font-size: xx-large;
-  font-weight: bolder;
-  margin-top: 20px;
+.logo-name h3 {
+  color: black;
+  font-size: 34px;
+  margin: 0;
 }
 
+/* Hamburger menu (mobile) */
 .hamburger {
   display: none;
-  font-size: 30px;
+  font-size: 28px;
   cursor: pointer;
-  margin-left: auto;
 }
 
 .list {
-  list-style: none;
   display: flex;
-  align-items: center;
-  gap: 90px;
-  padding-left: 0;
-}
-
-.list li {
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 500;
+  gap: 30px;
+  list-style: none;
 }
 
 .list li a {
   text-decoration: none;
-  color: black;
+  color: #333;
+  font-weight: 500;
+  position: relative;
+}
+
+.list li a:hover::after {
+  width: 100%;
 }
 
 .icons {
   display: flex;
   align-items: center;
   gap: 20px;
+ 
+  position: relative;
 }
 
+/* Icons */
 .icons img {
-  height: 25px;
+  width: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.icons img:hover {
+  transform: scale(2.15);
+}
+
+/* Search input shows inline with icons */
+.search-input {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  margin-left: 10px;
+}
+
+/* User section */
+.user-name {
+  font-size: 14px;
+  margin-left: 10px;
+  font-weight: bold;
+}
+
+/* Buttons */
+button {
+  padding: 6px 10px;
+  border-radius: 4px;
   cursor: pointer;
 }
 
-/* Search input style */
-.search-input {
-  margin-top: 10px;
-  padding: 6px 10px;
-  font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-/* Responsive Styles */
-@media (max-width: 768px) {
+/* Mobile responsive */
+@media screen and (max-width: 768px) {
   .hamburger {
     display: block;
   }
 
   .list {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    position: absolute;
+    top: 70px;
+    left: -100%;
+    background: white;
     width: 100%;
-    display: none;
+    text-align: center;
+    transition: left 0.3s ease;
+    padding: 20px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   }
 
   .list.open {
-    display: flex;
-    margin-top: 10px;
+    left: 0;
   }
 
   .icons {
-    width: 100%;
-    justify-content: flex-start;
-    margin-top: 10px;
-  }
-
-  nav {
-    flex-direction: column;
-    align-items: flex-start;
-    height: auto;
-    padding: 20px;
-  }
-
-  .logo-name {
-    margin-bottom: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
   }
 
   .search-input {
+    margin-top: 10px;
     width: 100%;
   }
 }

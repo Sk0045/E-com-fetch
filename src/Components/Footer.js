@@ -8,7 +8,7 @@ function Footer() {
         <div className="header">
           <div>
             <h2>Funiro.</h2>
-            <p>400 University Drive Suite 200 Coral Gables, FL 33134 USA</p>
+            <p className='m-[10px]'>400 University Drive Suite 200 Coral Gables, FL 33134 USA</p>
           </div>
 
           <div className="links">

@@ -3,7 +3,7 @@ import './Bar.css';
 
 function Bar() {
   return (
-    <div className="bar">
+    <div className="bar ">
       <div className="bar-item">
         <div className="bar-text">
           <h1>High Quality</h1>

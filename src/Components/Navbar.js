@@ -18,9 +18,9 @@ function Navbar() {
     <nav>
       <div className="logo-name">
         <div className="logo">
-          <img src="./logo.png" alt="Logo" />
+          <img className='h-10 mt-4' src="./logo.png" alt="Logo" />
         </div>
-        <h3>Furniro</h3>
+        <h3 className='text-xl'>Furniro</h3>
       </div>
 
       <div className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
@@ -40,9 +40,9 @@ function Navbar() {
           src="/search.svg"
           alt="Search"
           onClick={() => setShowSearch(!showSearch)}
-          className="search-icon"
+          className="search-icon flex -ml-12 w-10 "
         />
-        <img src="/heart.svg" alt="Wishlist" />
+        <img className='' src="/heart.svg" alt="Wishlist" />
         <img src="/cart.svg" alt="Cart" />
 
         {user ? (
