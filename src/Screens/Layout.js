@@ -22,7 +22,7 @@ const Layout = ({ children }) => {
           <li><Link to="#">Customers</Link></li>
           <li><Link to="#">Settings</Link></li>
         </ul>
-        <button className='w-40 rounded-lg flex justify-center bg-red-500 item-center'><Link className='no-underline text-white' to='/home'>Go To Back</Link></button>
+        <button className='w-40 rounded-lg flex justify-center bg-transparent  item-center hover:text-orange-400'><Link className='no-underline -ml-24 text-white hover:text-orange-300' to='/home'>Go To Back</Link></button>
       </aside>
 
       {/* Main Section */}

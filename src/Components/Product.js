@@ -1,64 +1,66 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import Layout from '../Screens/Layout';
 import './Product.css';
-import { FaPlus, FaTrash, FaEye, FaSearch } from 'react-icons/fa';
-
-const initialProducts = [
-  {
-    id: 1,
-    name: 'iPhone 15',
-    price: '$999',
-    stock: 'Available',
-    image: 'https://via.placeholder.com/50'
-  },
-  {
-    id: 2,
-    name: 'MacBook Pro',
-    price: '$1999',
-    stock: 'Out of Stock',
-    image: 'https://via.placeholder.com/50'
-  },
-  {
-    id: 3,
-    name: 'AirPods Max',
-    price: '$549',
-    stock: 'Available',
-    image: 'https://via.placeholder.com/50'
-  }
-];
+import { FaPlus, FaTrash, FaEye, FaSearch, FaEdit } from 'react-icons/fa';
+import { ProductContext } from '../api/ProductContext';
 
 function Product() {
-  const [products, setProducts] = useState(initialProducts);
+  const { product, setProduct } = useContext(ProductContext);
+
   const [newProduct, setNewProduct] = useState({ name: '', price: '', stock: '', image: '' });
+  const [editingProductId, setEditingProductId] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
-  const handleDelete = (id) => {
-    if (window.confirm("Are you sure you want to delete this product?")) {
-      setProducts(products.filter(product => product.id !== id));
-    }
-  };
-
+  // Handle input changes
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setNewProduct(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleAddProduct = () => {
+  // Add or Update Product
+  const handleAddOrUpdateProduct = () => {
     const { name, price, stock, image } = newProduct;
     if (!name || !price || !stock || !image) {
       alert('Please fill all fields!');
       return;
     }
 
-    const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
-    setProducts([...products, { id: newId, ...newProduct }]);
+    if (editingProductId !== null) {
+      // Edit product
+      const updated = product.map(p =>
+        p.id === editingProductId ? { ...p, ...newProduct } : p
+      );
+      setProduct(updated);
+    } else {
+      // Add new product
+      const newId = product?.length ? Math.max(...product.map(p => p.id)) + 1 : 1;
+      setProduct([...product, { id: newId, ...newProduct }]);
+    }
+
+    // Reset form
     setNewProduct({ name: '', price: '', stock: '', image: '' });
+    setEditingProductId(null);
     setShowForm(false);
   };
 
-  const filteredProducts = products.filter(product =>
-    product.name.toLowerCase().includes(searchTerm.toLowerCase())
+  // Handle delete
+  const handleDelete = (id) => {
+    if (window.confirm("Are you sure you want to delete this product?")) {
+      setProduct(product.filter(p => p.id !== id));
+    }
+  };
+
+  // Handle edit (open form with existing data)
+  const handleEdit = (item) => {
+    setEditingProductId(item.id);
+    setNewProduct({ name: item.name, price: item.price, stock: item.stock, image: item.image });
+    setShowForm(true);
+  };
+
+  // Filter by search
+  const filteredProducts = (product || []).filter(p =>
+    p?.name?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
   return (
@@ -75,24 +77,36 @@ function Product() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <button className="add-btn w-40 h-10 fl flex justify-center align-baseline" onClick={() => setShowForm(true)}>
+          <button className="add-btn w-40 h-10 fl flex justify-center align-baseline" onClick={() => {
+            setShowForm(true);
+            setNewProduct({ name: '', price: '', stock: '', image: '' });
+            setEditingProductId(null);
+          }}>
             <FaPlus /> Add Product
           </button>
         </div>
       </div>
 
-      {/* Add Product Form (Modal Style) */}
+      {/* Add/Edit Product Form */}
       {showForm && (
         <div className="add-form-modal">
           <div className="add-form-content">
-            <h3>Add New Product</h3>
+            <h3>{editingProductId !== null ? 'Edit Product' : 'Add New Product'}</h3>
             <input type="text" name="name" placeholder="Product Name" value={newProduct.name} onChange={handleInputChange} />
             <input type="text" name="price" placeholder="Price" value={newProduct.price} onChange={handleInputChange} />
             <input type="text" name="stock" placeholder="Stock Status" value={newProduct.stock} onChange={handleInputChange} />
             <input type="text" name="image" placeholder="Image URL" value={newProduct.image} onChange={handleInputChange} />
             <div className="form-actions">
-              <button className="save-btn w-25" onClick={handleAddProduct}>Save</button>
-              <button className="cancel-btn w-25" onClick={() => setShowForm(false)}>Cancel</button>
+              <button className="save-btn w-25" onClick={handleAddOrUpdateProduct}>
+                {editingProductId !== null ? 'Update' : 'Save'}
+              </button>
+              <button className="cancel-btn w-25" onClick={() => {
+                setShowForm(false);
+                setNewProduct({ name: '', price: '', stock: '', image: '' });
+                setEditingProductId(null);
+              }}>
+                Cancel
+              </button>
             </div>
           </div>
         </div>
@@ -126,6 +140,7 @@ function Product() {
                 <td>
                   <button className="action-btn view"><FaEye /></button>
                   <button className="action-btn delete" onClick={() => handleDelete(item.id)}><FaTrash /></button>
+                  <button className="action-btn edit" onClick={() => handleEdit(item)}><FaEdit /></button>
                 </td>
               </tr>
             ))}

@@ -1,104 +1,53 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import './Shop.css';
 import Footer from '../Components/Footer';
 import Bar from '../Components/Bar';
 import ImageNav from '../Components/ImageNav';
 import Navbar from '../Components/Navbar';
+import { ProductContext } from '../api/ProductContext';
+
 function Shop() {
-const products = [{
-  src:'./image 1.png',
-  name:'shoaib',
-  description: 'ahshsjsjshkjsd',
-  price:'Rs 25000/'
 
-},
-{
-  src:'./image 1.png',
-  name:'shoaib',
-  description: 'ahshsjsjshkjsd',
-  price:'Rs 25000/'
+  const { product } = useContext(ProductContext);
 
-},
-{
-  src:'./image 1.png',
-  name:'shoaib',
-  description: 'ahshsjsjshkjsd',
-  price:'Rs 25000/'
-
-},
-{
-  src:'./image 1.png',
-  name:'shoaib',
-  description: 'ahshsjsjshkjsd',
-  price:'Rs 25000/'
-
-},
-{
-  src:'./image 1.png',
-  name:'shoaib',
-  description: 'ahshsjsjshkjsd',
-  price:'Rs 25000/'
-
-},
-{
-  src:'./image 1.png',
-  name:'shoaib',
-  description: 'ahshsjsjshkjsd',
-  price:'Rs 25000/'
-
-},
-{
-  src:'./image 1.png',
-  name:'shoaib',
-  description: 'ahshsjsjshkjsd',
-  price:'Rs 25000/'
-
-},{
-  src:'./image 1.png',
-  name:'shoaib',
-  description: 'ahshsjsjshkjsd',
-  price:'Rs 25000/'
-
-},{
-  src:'./image 1.png',
-  name:'shoaib',
-  description: 'ahshsjsjshkjsd',
-  price:'Rs 25000/'
-
-},{
-  src:'./image 1.png',
-  name:'shoaib',
-  description: 'ahshsjsjshkjsd',
-  price:'Rs 25000/'
-
-}
-]
   return (
     <>
-    < Navbar />
-      < ImageNav />
+      <Navbar />
+      <ImageNav />
+
       <div className="information-card">
-        {products.map((item, index) => {
-          return (
-            <div className="data-card">
-              <img src={item.src} alt="" />
-              <h3>{item.name}</h3>
-              <p>{item.description}</p>
-              <h5>{item.price}</h5>
+        {product && product.length > 0 ? (
+          product.map((product) => (
+            <div key={product.id} className="data-card bg-white shadow-lg rounded p-4">
+              <img
+                className="w-full h-48 object-cover rounded mb-3"
+                src={product.image}
+                alt={product.name}
+              />
+              <h3 className="text-lg font-semibold text-center">{product.name}</h3>
+              <p className="text-sm text-gray-600 text-center">
+                {product.description || 'No description available'}
+              </p>
+              <h5 className="mt-3 text-orange-500 text-center font-bold">{product.price}</h5>
             </div>
-          )
-        })}
-        </div>
-        <div className="btn">
-          <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button className='next'>Next</button>
-        </div>
-        < Bar />
-        < Footer />
-      </>
-      );
+          ))
+        ) : (
+          <p className="text-center text-gray-500 mt-10">No products found.</p>
+        )}
+      </div>
+
+      {/* Pagination (Static for now) */}
+      <div className="btn flex justify-center gap-2 mt-8">
+        <button className="bg-blue-500 text-white px-4 py-2 rounded">1</button>
+        <button className="bg-blue-500 text-white px-4 py-2 rounded">2</button>
+        <button className="bg-blue-500 text-white px-4 py-2 rounded">3</button>
+        <button className="bg-gray-700 text-white px-4 py-2 w-20 text-center rounded">Next</button>
+      </div>
+
+      <Bar />
+      <Footer />
+    </>
+  );
 }
 
-      export default Shop;
+export default Shop;

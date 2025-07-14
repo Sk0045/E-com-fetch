@@ -21,16 +21,16 @@ function Dashboard() {
             <div className="progress"><div style={{ width: '70%' }} /></div>
           </div>
         </div>
-        <div className="card advanced">
-          <FaBoxOpen className="card-icon" />
+        <div className="card advanced text-white">
+          <FaBoxOpen className="card-icon text-white" />
           <div>
             <h3>87</h3>
             <p>Products</p>
             <div className="progress"><div style={{ width: '50%' }} /></div>
           </div>
         </div>
-        <div className="card advanced">
-          <FaUsers className="card-icon" />
+        <div className="card advanced text-white">
+          <FaUsers className="card-icon text-white" />
           <div>
             <h3>39</h3>
             <p>Customers</p>

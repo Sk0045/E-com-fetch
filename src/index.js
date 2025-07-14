@@ -5,11 +5,14 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import 'bootstrap/dist/css/bootstrap.min.css'
 import { BrowserRouter } from 'react-router';
+import  ProductPovider  from './api/ProductContext';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <BrowserRouter>
+    <ProductPovider>
     <App />
+    </ProductPovider>
     </BrowserRouter>
   </React.StrictMode>
 

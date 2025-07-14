@@ -1,7 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import { BioPro } from './api/ContextAPi';
-import { ProductProvider } from './api/ProductContext';
 import Home from './Screens/Home';
 import About from './Screens/About';
 import Contact from './Screens/Contact';
@@ -28,9 +27,7 @@ function App() {
   },[])
   return (
     <BioPro>
-      <ProductProvider>
       <Routes>
-
         {/* <Route path="/cartpage" element={<CartPage   />} /> */}
         <Route path="/Product" element={<Product />} />
         <Route path="/dashboard" element={<Dashboard />} />
@@ -42,7 +39,6 @@ function App() {
         <Route path="/shop" element={<ProtectedRoute><Shop /></ProtectedRoute>} />
       </Routes>
       <ToastContainer />
-      </ProductProvider>
     </BioPro>
   );
 }

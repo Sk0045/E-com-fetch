@@ -3,7 +3,7 @@ import Footer from '../Components/Footer';
 import Navbar from '../Components/Navbar';
 function Home() {
 
-    const products = [
+    const Products = [
         {
             name: "Syltherine",
             description: "Asdasdasdas",
@@ -105,9 +105,9 @@ function Home() {
                     Our Products
                 </h2>
                 <div className="information-card rounded-2 ">
-                    {products.map((item, index) => {
+                    {Products.map((item, index) => {
                         return (
-                            <div className="data-card bg-sky-200">
+                            <div className="data-card m-20 bg-sky-200">
                                 <img className='' src={item.src} alt="" />
                                 <h3 className='ml-3'>{item.name}</h3>
                                 <p className='ml-3'>{item.description}</p>
