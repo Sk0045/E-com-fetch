@@ -1,7 +1,9 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import './SingleProduct.css';
 import Footer from '../Components/Footer';
 import Navbar from '../Components/Navbar'
+import { Link, useParams } from 'react-router';
+import { ProductContext } from '../api/ProductContext';
 function SingleProduct() {
     const products = [{
         src: './image 1.png',
@@ -33,6 +35,10 @@ function SingleProduct() {
         description: 'ahshsjsjshkjsd',
         price: 'Rs 25000/'
     },]
+    const {id } = useParams();
+    const {product} = useContext(ProductContext)
+    
+    const filterProduct = product?.filter((item)=>item.id == id)[0];
     return (
         <>
             < Navbar />
@@ -47,19 +53,19 @@ function SingleProduct() {
                 <div className="cart">
                     <div className="cart-pic">
                         <div className="images-side">
-                            <img src="./1.png" alt="" />
-                            <img src="./2.png" alt="" />
-                            <img src="./3.png" alt="" />
-                            <img src="./4.png" alt="" />
+                            <img src={filterProduct.image} alt="" />
+                            <img src={filterProduct.image} alt="" />
+                            <img src={filterProduct.image} alt="" />
+                            <img src={filterProduct.image} alt="" />
                         </div>
                         <div className="main-image">
-                            <img src="./5.png" alt="" />
+                            <img src={filterProduct.image} alt="" />
                         </div>
                     </div>
                     <div className="cart-data">
-                        <h1>Asgard Sofa</h1>
-                        <p>Rs 25000.00/</p>
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae pariatur aut dolorem vitae sunt nisi quae? Odio, fugit ut! Tempora atque aut et rem numquam quam corporis perferendis incidunt. Ratione eaque vel incidunt quaerat quisquam pariatur, atque laboriosam error libero dolor voluptate explicabo minus, numquam quod architecto hic corporis omnis.</p>
+                        <h1>{filterProduct.name}</h1>
+                        <p>{filterProduct.price}</p>
+                        <p>{filterProduct.description}</p>
                         <h5>Size</h5>
                         <div className="buttons">
                             <button>S</button>
@@ -74,8 +80,8 @@ function SingleProduct() {
                         </div>
                         <div className="add-button">
                             <input type="number" value={1} />
-                            <button className='add-btn'>Add to Cart</button>
-                            <button className='compare-btn'>+compare</button>
+                            <button className='w-32 bg-orange-500'><Link className='text-black no-underline' to='/shop/buy/cartpage' >Add to Cart</Link> </button>
+                            <button className='w-32 bg-orange-500'>+compare</button>
                         </div>
                         <div className="seprated"></div>
                         <div className="carded-data">

@@ -13,7 +13,9 @@ import { Router, useNavigate } from 'react-router';
 import { useLocation } from 'react-router';
 import Dashboard from './Screens/Dashboard';
 import Product from './Components/Product';
+import SingleProduct from './Screens/SingleProduct';
 import CartPage from './Components/CartPage';
+import Checkout from './Components/Checkout';
 function App() {
   const router = useNavigate();
   const location = useLocation();
@@ -26,12 +28,18 @@ function App() {
     return;
   },[])
   return (
+
     <BioPro>
+        
+        
       <Routes>
-        {/* <Route path="/cartpage" element={<CartPage   />} /> */}
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/shop/buy/cartpage" element={<CartPage />} />
         <Route path="/Product" element={<Product />} />
+        <Route path="/shop/buy/:id" element={<SingleProduct />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
         <Route path="/about" element={<ProtectedRoute><About /></ProtectedRoute>} />

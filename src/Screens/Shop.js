@@ -5,11 +5,15 @@ import Bar from '../Components/Bar';
 import ImageNav from '../Components/ImageNav';
 import Navbar from '../Components/Navbar';
 import { ProductContext } from '../api/ProductContext';
+import { useNavigate } from 'react-router';
 
 function Shop() {
-
+ const navigate = useNavigate()
   const { product } = useContext(ProductContext);
-
+ const handleclick = (product)=>{
+  // console.log(product);
+  navigate(`/shop/buy/${product.id}`)
+ }
   return (
     <>
       <Navbar />
@@ -18,7 +22,7 @@ function Shop() {
       <div className="information-card">
         {product && product.length > 0 ? (
           product.map((product) => (
-            <div key={product.id} className="data-card bg-white shadow-lg rounded p-4">
+            <div key={product.id} style={{cursor:"pointer"}} className="data-card bg-white shadow-lg rounded p-4" onClick={()=>handleclick(product)}>
               <img
                 className="w-full h-48 object-cover rounded mb-3"
                 src={product.image}

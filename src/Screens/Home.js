@@ -119,34 +119,6 @@ function Home() {
                 <div className="show-btn">
                     <button>Show More</button>
                 </div>
-                <div className="discription">
-                    <div className="dis-data">
-                        <h5>50+ Beautiful rooms inspiration</h5>
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae quos exercitationem tenetur optio eveniet cumque voluptate?</p>
-                        <div className="explore">
-                            <button>Explore More</button>
-                        </div>
-                    </div>
-                    <div className="image1">
-                        <img src="./image10.png" alt="" />
-                    </div>
-                    <div className="images-slider">
-                        <div className="slides">
-
-                            <div class="mySlides fade">
-                                <img src="./image11.png" />
-                            </div>
-
-                            <div class="mySlides fade">
-                                <img src="./image12.png" alt='' />
-                            </div>
-
-                            <div class="mySlides fade">
-                                <img src="./image13.png" alt='' />
-                            </div>      
-                        </div>
-                    </div>
-                </div>
                 <div className="contain-image">
                     <img src="contain-image.png" alt="" />
                 </div>
