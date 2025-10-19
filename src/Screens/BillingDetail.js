@@ -64,7 +64,7 @@ function BillingDetail() {
         <input className='' type="radio" name="radio" id="" />
         <label className='bank' htmlFor="">Cash on Delivery</label>
         <p className='para3'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Temporibus nobis officiis, nisi incidunt nesciunt sed minima deleniti. <strong>Privacy Policy</strong></p>
-        <button className='btn-btn'>Place Order</button>
+        <button className='bg-green-500 w-40 flex items-center justify-center hover:bg-blue-700 hover:text-white'>Place Order</button>
       </div>
     </div>
     < Bar />

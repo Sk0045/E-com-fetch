@@ -9,11 +9,12 @@ import Login from './Components/Login';
 import Signup from './Components/Signup';
 import ProtectedRoute from './Components/ProtectedRoute';
 import { useEffect } from 'react';
-import { Router, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { useLocation } from 'react-router';
 import Dashboard from './Screens/Dashboard';
 import Product from './Components/Product';
 import SingleProduct from './Screens/SingleProduct';
+import BillingDetail from './Screens/BillingDetail';
 import CartPage from './Components/CartPage';
 import Checkout from './Components/Checkout';
 function App() {
@@ -30,11 +31,10 @@ function App() {
   return (
 
     <BioPro>
-        
-        
       <Routes>
-        <Route path="/checkout" element={<Checkout />} />
-        <Route path="/shop/buy/cartpage" element={<CartPage />} />
+        <Route path="/billingDetail" element={<BillingDetail />} />
+        <Route path="shop/buy/checkout/:id" element={<Checkout />} />
+        <Route path="/shop/buy/cartpage/:id" element={<CartPage />} />
         <Route path="/Product" element={<Product />} />
         <Route path="/shop/buy/:id" element={<SingleProduct />} />
         <Route path="/dashboard" element={<Dashboard />} />

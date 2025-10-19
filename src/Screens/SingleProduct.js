@@ -80,7 +80,7 @@ function SingleProduct() {
                         </div>
                         <div className="add-button">
                             <input type="number" value={1} />
-                            <button className='w-32 bg-orange-500'><Link className='text-black no-underline' to='/shop/buy/cartpage' >Add to Cart</Link> </button>
+                            <button className='w-32 bg-orange-500'><Link className='text-black no-underline' to={`/shop/buy/cartpage/${filterProduct.id}`} >Add to Cart</Link> </button>
                             <button className='w-32 bg-orange-500'>+compare</button>
                         </div>
                         <div className="seprated"></div>
